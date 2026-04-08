@@ -255,23 +255,28 @@ int main(int argc, char* argv[]) {
     }
 
     // phase 1: rank 0 generates work units
+    // phase 1: rank 0 generates work units
     if (rank == 0) {
         vector<int> all_vertices(N);
         for (int i = 0; i < N; i++)
             all_vertices[i] = i;
+        
+        // sort ascending so popping from back gives highest profit first
+        // high profit vertices explored first = better solutions found early = more pruning
+        sort(all_vertices.begin(), all_vertices.end(), compare_by_profit);
+        reverse(all_vertices.begin(), all_vertices.end());
+
         vector<int> curr_clique;
         int target = 4 * num_procs;
+
         for (int depth = 1; depth <= 5; depth++) {
             work_units.clear();
             P_max = 0;
             best_clique.clear();
             generate_work_units(all_vertices, 0, 0, curr_clique, depth);
-            // cout << "depth=" << depth << " generated=" << work_units.size() << endl;
             if ((int)work_units.size() >= target) break;
         }
-        // cout << "final: " << work_units.size() << " work units, P_max so far=" << P_max << endl;
     }
-
     // broadcast total work units and P_max found during generation
     int total_wu = 0;
     if (rank == 0) total_wu = work_units.size();
@@ -301,8 +306,6 @@ int main(int argc, char* argv[]) {
             my_work_units.push_back(deserialize_wu(buf));
         }
     }
-
-    // cout << "rank " << rank << " got " << my_work_units.size() << " work units" << endl;
 
     // phase 3: solve work units
     // all ranks loop max_count times so allreduce stays in sync
