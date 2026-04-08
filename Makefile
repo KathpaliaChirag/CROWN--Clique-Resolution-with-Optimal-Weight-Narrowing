@@ -1,5 +1,5 @@
 CXX = g++
-CXXFLAGS = -O2 -std=c++17
+CXXFLAGS = -O3 -std=c++17
 TARGET = crown.exe
 SRC = main.cpp
 TESTS_DIR = tests
@@ -17,7 +17,7 @@ seq:
 		outfile=$(OUTPUT_DIR)/$$(basename $$f .txt).out; \
 		echo "----------------------------------------"; \
 		echo "input:  $$f"; \
-		./$(TARGET) $$f $$outfile; \
+		time ./$(TARGET) $$f $$outfile; \
 		echo "output: $$outfile"; \
 		cat $$outfile; \
 		echo ""; \
@@ -29,7 +29,7 @@ run:
 	@outfile=$(OUTPUT_DIR)/$$(basename $(INPUT) .txt).out; \
 	echo "----------------------------------------"; \
 	echo "input:  $(INPUT)"; \
-	./$(TARGET) $(INPUT) $$outfile; \
+	time ./$(TARGET) $(INPUT) $$outfile; \
 	echo "output: $$outfile"; \
 	cat $$outfile
 
