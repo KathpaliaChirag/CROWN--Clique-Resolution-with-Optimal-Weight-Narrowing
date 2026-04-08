@@ -266,10 +266,10 @@ int main(int argc, char* argv[]) {
             P_max = 0;
             best_clique.clear();
             generate_work_units(all_vertices, 0, 0, curr_clique, depth);
-            cout << "depth=" << depth << " generated=" << work_units.size() << endl;
+            // cout << "depth=" << depth << " generated=" << work_units.size() << endl;
             if ((int)work_units.size() >= target) break;
         }
-        cout << "final: " << work_units.size() << " work units, P_max so far=" << P_max << endl;
+        // cout << "final: " << work_units.size() << " work units, P_max so far=" << P_max << endl;
     }
 
     // broadcast total work units and P_max found during generation
@@ -302,7 +302,7 @@ int main(int argc, char* argv[]) {
         }
     }
 
-    cout << "rank " << rank << " got " << my_work_units.size() << " work units" << endl;
+    // cout << "rank " << rank << " got " << my_work_units.size() << " work units" << endl;
 
     // phase 3: solve work units
     // all ranks loop max_count times so allreduce stays in sync
