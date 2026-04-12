@@ -1,0 +1,6 @@
+========================================
+TEST: tests/lagged.txt
+mpirun: Forwarding signal 18 to job
+Command exited with non-zero status 124
+  np=16  time=2834.70 sec
+  TIMEOUT after 5min
